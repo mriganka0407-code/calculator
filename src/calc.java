@@ -8,6 +8,7 @@ public class calc extends JFrame implements ActionListener {
     JButton bAdd, bSub, bMul, bDiv, bEq, bClr, bDec;
     double num1, num2, result;
     char operator;
+    boolean lastWasEquals = false;
 
 
     public calc(GridLayout gridLayout){
@@ -135,7 +136,15 @@ public class calc extends JFrame implements ActionListener {
         }   
 
         else if(e.getSource() == bDec){
-            textField.setText(textField.getText().concat("."));
+            if(!textField.getText().contains(".")){
+                textField.setText(textField.getText().concat("."));
+            }
+            else{
+                textField.setText("invalid : multiple decimals");
+                num1 = 0;
+                num2 = 0;
+                operator = '\0';
+            }
         }   
 
         else if (e.getSource() == bClr){
@@ -143,54 +152,72 @@ public class calc extends JFrame implements ActionListener {
         }
 
         else if (e.getSource() == bAdd){
-            num1 = Double.parseDouble(textField.getText());
+            if(!textField.getText().isEmpty()){
+                num1 = Double.parseDouble(textField.getText());
+            }
             operator = '+';
             textField.setText("");
+            lastWasEquals = false;
         }
 
         else if (e.getSource() == bSub){
-            num1 = Double.parseDouble(textField.getText());
+            if(!textField.getText().isEmpty()){
+                num1 = Double.parseDouble(textField.getText());
+            }
             operator = '-';
             textField.setText("");
+            lastWasEquals = false;
         }
 
         else if (e.getSource() == bMul){
-            num1 = Double.parseDouble(textField.getText());
+            if(!textField.getText().isEmpty()){
+                num1 = Double.parseDouble(textField.getText());
+            }
             operator = '*';
             textField.setText("");
+            lastWasEquals = false;
         }
 
         else if (e.getSource() == bDiv){
-            num1 = Double.parseDouble(textField.getText());
+            if(!textField.getText().isEmpty()){
+                num1 = Double.parseDouble(textField.getText());
+            }
             operator = '/';
             textField.setText("");
+            lastWasEquals = false;
         }
 
         else if (e.getSource() == bEq){
-            num2 = Double.parseDouble(textField.getText());
+            if(!textField.getText().isEmpty() && !lastWasEquals){
+                num2 = Double.parseDouble(textField.getText());
 
-            switch(operator){
-                case '+':
-                    result = num1 + num2;
-                    break;
-                case '-':
-                    result = num1 - num2;
-                    break;
-                case '*':
-                    result = num1 * num2;
-                    break;
-                case '/':
-                    if(num2==0){
-                        textField.setText("Error: Div by 0");
-                        return;
-                    }
-                    else{
-                    result = num1 / num2;
-                    }
-                    break;
+                switch(operator){
+                    case '+':
+                        result = num1 + num2;
+                        break;
+                    case '-':
+                        result = num1 - num2;
+                        break;
+                    case '*':
+                        result = num1 * num2;
+                        break;
+                    case '/':
+                        if(num2==0){
+                            textField.setText("Error: Div by 0");
+                            return;
+                        }
+                        else{
+                        result = num1 / num2;
+                        }
+                        break;
+                }
+                textField.setText(String.valueOf(result));
+                num1 = result;
+                lastWasEquals = true;
+            } else if(!lastWasEquals) {
+                textField.setText(String.valueOf(num1));
+                lastWasEquals = true;
             }
-            textField.setText(String.valueOf(result));
-            num1 = result;
         }   
 
     }
