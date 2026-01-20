@@ -18,9 +18,10 @@ public class calc extends JFrame implements ActionListener {
         
         textField = new JTextField();
         textField.setEditable(false);
+        textField.setPreferredSize(new Dimension(200, 60));
         add(textField, BorderLayout.NORTH);
         
-        GridLayout buttonLayout = new GridLayout(4,4,10,10);
+        GridLayout buttonLayout = new GridLayout(4,4,5,5);
         JPanel buttonPanel = new JPanel();
         buttonPanel.setLayout(buttonLayout);
         add(buttonPanel, BorderLayout.CENTER);
@@ -43,6 +44,8 @@ public class calc extends JFrame implements ActionListener {
         bClr = new JButton("C");
         bDec = new JButton(".");
         
+        bEq.setPreferredSize(new Dimension(200, 60));
+        
         buttonPanel.add(b7);
         buttonPanel.add(b8);
         buttonPanel.add(b9);
@@ -55,10 +58,13 @@ public class calc extends JFrame implements ActionListener {
         buttonPanel.add(b2);
         buttonPanel.add(b3);
         buttonPanel.add(bSub);
-        buttonPanel.add(b0);
         buttonPanel.add(bDec);
-        buttonPanel.add(bEq);
+        buttonPanel.add(b0);
         buttonPanel.add(bClr);
+        buttonPanel.add(bAdd);
+        
+        add(bEq, BorderLayout.SOUTH);
+        
         
         b0.addActionListener(this);
         b1.addActionListener(this);
@@ -174,10 +180,17 @@ public class calc extends JFrame implements ActionListener {
                     result = num1 * num2;
                     break;
                 case '/':
+                    if(num2==0){
+                        textField.setText("Error: Div by 0");
+                        return;
+                    }
+                    else{
                     result = num1 / num2;
+                    }
                     break;
             }
             textField.setText(String.valueOf(result));
+            num1 = result;
         }   
 
     }
